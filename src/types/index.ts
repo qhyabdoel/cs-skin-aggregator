@@ -1,17 +1,13 @@
-export interface Item {
+export interface SkinListing {
     marketplace: string;
-    item_name: string;
+    itemName: string;
     price: number;
     currency: string;
     url: string;
-    last_updated: Date;
+    lastUpdated: string;
 }
 
-export interface AggregatedResult {
-    skin_name: string;
-    total_items: number;
-    items: Item[];
-    cheapest: Item | null;
-    best_deal: Item | null;
-    errors: string[];
+export interface Marketplace {
+    name: string;
+    fetchPrices(skinName: string): Promise<SkinListing[]>;
 }
